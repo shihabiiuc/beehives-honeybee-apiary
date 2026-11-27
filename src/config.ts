@@ -1,0 +1,67 @@
+/**
+ * Site-wide settings. Edit this file to make the theme your own —
+ * every page reads its farm name, contact details and links from here.
+ */
+
+export const SITE = {
+  name: 'Beehives Honeybee Apiary',
+  shortName: 'Beehives',
+  tagline: 'Raw honey, straight from our hives',
+  description:
+    'Small-batch raw honey, honeycomb and beeswax goods from a family apiary. Unheated, unfiltered and harvested by hand.',
+  /** Used for <html lang> and price formatting. */
+  locale: 'en-US',
+  /** ISO 4217 currency code used to format product prices. */
+  currency: 'USD',
+} as const;
+
+export const CONTACT = {
+  email: 'hello@example.com',
+  phone: '+1 (555) 012-3456',
+  address: {
+    street: '1428 Clover Hollow Road',
+    city: 'Meadowbrook',
+    region: 'VT',
+    postalCode: '05001',
+    country: 'USA',
+  },
+  hours: [
+    { days: 'Fri – Sat', time: '9:00 am – 5:00 pm' },
+    { days: 'Sunday', time: '10:00 am – 3:00 pm' },
+    { days: 'Mon – Thu', time: 'By appointment' },
+  ],
+  /** Opens in a new tab from the contact page. */
+  mapLink: 'https://www.openstreetmap.org/?mlat=43.6615&mlon=-72.3687#map=13/43.6615/-72.3687',
+  /**
+   * Embedded map — only loaded after the visitor clicks "Show map",
+   * so it never slows down the page. Set to '' to hide the map.
+   */
+  mapEmbed:
+    'https://www.openstreetmap.org/export/embed.html?bbox=-72.42%2C43.63%2C-72.31%2C43.69&layer=mapnik&marker=43.6615%2C-72.3687',
+} as const;
+
+/**
+ * The contact form posts to any form backend (Formspree, Web3Forms, Netlify Forms, Basin…).
+ * Replace `action` with the endpoint your provider gives you.
+ */
+export const CONTACT_FORM = {
+  action: 'https://formspree.io/f/your-form-id',
+  method: 'POST',
+} as const;
+
+export const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Our Farm', href: '/our-farm/' },
+  { label: 'Products', href: '/products/' },
+  { label: 'Reviews', href: '/reviews/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Gallery', href: '/gallery/' },
+  { label: 'Contact', href: '/contact/' },
+] as const;
+
+/** Leave `href` empty ('') to hide a network. */
+export const SOCIAL_LINKS = [
+  { label: 'Instagram', icon: 'instagram', href: 'https://instagram.com/' },
+  { label: 'Facebook', icon: 'facebook', href: 'https://facebook.com/' },
+  { label: 'YouTube', icon: 'youtube', href: 'https://youtube.com/' },
+] as const;
