@@ -31,7 +31,7 @@ A free, fast and simple e-commerce theme for **apiaries and beekeepers who sell 
 ## Quick start
 
 ```bash
-npm create astro@latest -- --template <your-github-username>/beehives-honeybee-apiary
+npm create astro@latest -- --template shihabiiuc/beehives-honeybee-apiary
 cd my-apiary
 npm run dev
 ```

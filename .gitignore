@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # reference assets (local only)
 remove_me/
+
+# Astro theme portal screenshots and listing copy (not part of the theme)
+theme-submission/
