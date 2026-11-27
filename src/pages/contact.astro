@@ -2,17 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
-import { CONTACT, CONTACT_FORM } from '../config';
+import { CONTACT, CONTACT_FORM, PAGES } from '../config';
 import { getProducts } from '../lib/utils';
 
 const { address } = CONTACT;
 const products = await getProducts();
 ---
 
-<BaseLayout
-  title="Contact"
-  description="Questions about our honey, wholesale orders or visiting the farm? Get in touch with Beehives Honeybee Apiary."
->
+<BaseLayout {...PAGES['/contact/']}>
   <PageHeader
     eyebrow="Contact us"
     title="We'd love to hear from you"

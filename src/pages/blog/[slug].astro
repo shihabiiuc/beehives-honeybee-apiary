@@ -33,7 +33,15 @@ const schema = {
 };
 ---
 
-<BaseLayout title={title} description={description} image={cover} type="article" schema={schema}>
+<BaseLayout
+  title={title}
+  description={description}
+  image={cover}
+  type="article"
+  schema={schema}
+  publishedTime={pubDate}
+  modifiedTime={updatedDate}
+>
   <article>
     <header class="post-header container-narrow">
       <a href="/blog/" class="back"><Icon name="arrow-left" size={16} /> All articles</a>

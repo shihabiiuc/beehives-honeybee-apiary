@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PAGES } from '../config';
 import PageHeader from '../components/PageHeader.astro';
 ---
 
-<BaseLayout title="Page not found" description="This page buzzed off.">
+<BaseLayout {...PAGES['/404/']}>
   <PageHeader
     eyebrow="Error 404"
     title="This page has buzzed off"

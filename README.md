@@ -2,11 +2,16 @@
 
 A free, fast and simple e-commerce theme for **apiaries and beekeepers who sell raw honey and hive products**. It's built with [Astro](https://astro.build), uses plain CSS and has no UI framework.
 
+**[Live demo →](https://beehives-honeybee-apiary.netlify.app/)**
+
+[![Beehives Honeybee Apiary theme preview](https://beehives-honeybee-apiary.netlify.app/og/index.jpg)](https://beehives-honeybee-apiary.netlify.app/)
+
 - 🍯 **Shop with no cart and no backend.** Each product links to your own checkout (Stripe Payment Links, Shopify, Etsy, Gumroad, Square, WhatsApp…).
 - ⚡ **Fast.** The site is static HTML. Responsive AVIF/WebP images and self-hosted fonts are generated at build time. The only JavaScript is Astro's ~14 KB ClientRouter and a few tiny inline scripts.
 - ✨ **Smooth page transitions** with Astro's `<ClientRouter />` (View Transitions). Product and blog images animate between the list and detail pages.
 - 📝 **Content in Markdown/MDX.** Products, blog posts and reviews are typed content collections.
-- 🔍 **SEO ready.** Includes a sitemap, RSS, Open Graph images, canonical URLs and JSON-LD (`LocalBusiness`, `Product`, `BlogPosting`).
+- 🔍 **SEO ready.** Includes a sitemap, RSS, canonical URLs and JSON-LD (`LocalBusiness`, `Product`, `BlogPosting`).
+- 🖼️ **Share cards for every page.** Branded 1200×630 link-preview images (title, description, price or date, and a photo) are generated at build time, with full Open Graph and Twitter/X tags, so links look great on Facebook, X, LinkedIn, WhatsApp, Slack and Discord.
 - ♿ **Accessible.** Semantic HTML, skip link, keyboard-friendly menu and lightbox, and support for `prefers-reduced-motion`.
 
 ## Pages
@@ -44,7 +49,9 @@ npm run dev
 
 Everything visitors read about your farm lives here: name, tagline, currency, address, opening hours, email, phone, map, social links, navigation and the contact-form endpoint.
 
-Also set your domain in `astro.config.mjs` (`site: 'https://your-domain.com'`) and in `public/robots.txt`.
+Also set your domain in `astro.config.mjs` (`site: 'https://your-domain.com'`) and in `public/robots.txt`. The demo uses `https://beehives-honeybee-apiary.netlify.app`. The domain is used for canonical URLs, the sitemap, RSS and the absolute image URLs that social networks need for link previews.
+
+`PAGES` in the same file holds the title, description and share-card photo for each fixed page (Home, Our Farm, Shop, Reviews, Blog, Gallery, Contact, 404).
 
 ### 2. Products: `src/content/products/`
 
@@ -109,7 +116,21 @@ The site is static, so the form posts to any form service. Create a form at [For
 
 The map on the contact page only loads after a visitor clicks **Show map**, so it never slows down the page. Set `mapEmbed` to `''` to hide it.
 
-### 7. Colors and fonts
+### 7. Social share cards
+
+Every page gets a link-preview image at `/og/<page>.jpg` (for example [`/og/products/raw-honeycomb.jpg`](https://beehives-honeybee-apiary.netlify.app/og/products/raw-honeycomb.jpg)). They are built from your content, so there's nothing to maintain:
+
+| Page | Card text | Card photo |
+| --- | --- | --- |
+| Fixed pages | `title` / `description` in `PAGES` (`src/config.ts`) | `image` in `PAGES` |
+| Products | `name`, `shortDescription`, `category` and price | `image` |
+| Blog posts | `title`, `description` and publish date | `cover` |
+
+To change the card layout or colors, edit `src/lib/og.ts`. Cards are rendered with [Satori](https://github.com/vercel/satori) and [sharp](https://sharp.pixelplumbing.com/) using the same Fraunces and Figtree fonts as the site.
+
+After deploying, you can check how a link looks with [opengraph.xyz](https://www.opengraph.xyz/), the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) or [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). These tools also refresh a network's cached preview.
+
+### 8. Colors and fonts
 
 - **Colors:** edit the CSS variables at the top of `src/styles/global.css`.
 - **Fonts:** change the `fonts` array in `astro.config.mjs`. Fonts are downloaded at build time and served from your own domain.
@@ -125,12 +146,26 @@ src/
 │   ├── blog/           one folder per post (MDX + cover)
 │   └── reviews.json
 ├── layouts/BaseLayout.astro   <head>, SEO, fonts, ClientRouter
-├── lib/utils.ts        price/date formatting, sorted collection helpers
-├── pages/              all routes + rss.xml
+├── lib/
+│   ├── og.ts           social share card generator
+│   └── utils.ts        price/date formatting, sorted collection helpers
+├── pages/              all routes, rss.xml and og/ (share cards)
 ├── styles/global.css   design tokens & base styles
-├── config.ts           ← your farm's details
+├── config.ts           ← your farm's details and page SEO text
 └── content.config.ts   collection schemas
 ```
+
+## Deploy
+
+The site is plain static files in `dist/`, so it runs on any static host. The demo is on [Netlify](https://www.netlify.com/) with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Publish directory | `dist` |
+| Node version | 22 or newer |
+
+Remember to set `site` in `astro.config.mjs` to your own domain before you deploy.
 
 ## Image credits
 

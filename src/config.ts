@@ -3,6 +3,14 @@
  * every page reads its farm name, contact details and links from here.
  */
 
+import heroImage from './assets/images/home/hero-apiary.jpg';
+import beekeeperImage from './assets/images/home/beekeeper-frame.jpg';
+import meadowImage from './assets/images/farm/hive-meadow.jpg';
+import inspectingImage from './assets/images/farm/inspecting-frame.jpg';
+import hivesImage from './assets/images/farm/beekeeper-hives.jpg';
+import tendingImage from './assets/images/farm/tending-the-hives.jpg';
+import galleryImage from './assets/images/gallery/01.jpg';
+
 export const SITE = {
   name: 'Beehives Honeybee Apiary',
   shortName: 'Beehives',
@@ -65,3 +73,54 @@ export const SOCIAL_LINKS = [
   { label: 'Facebook', icon: 'facebook', href: 'https://facebook.com/' },
   { label: 'YouTube', icon: 'youtube', href: 'https://youtube.com/' },
 ] as const;
+
+/**
+ * Search & social-share details for the fixed pages. `title` and `description`
+ * are used for the <title>, meta description and the link-preview card that
+ * appears when someone shares the page; `image` is the photo on that card.
+ * Products and blog posts take theirs from their own frontmatter.
+ */
+export const PAGES = {
+  '/': {
+    title: undefined, // the home page uses SITE.name and SITE.tagline
+    description: SITE.description,
+    image: heroImage,
+  },
+  '/our-farm/': {
+    title: 'Our Farm',
+    description: 'Meet the family and the bees behind Beehives Honeybee Apiary. Three generations of natural beekeeping.',
+    image: meadowImage,
+  },
+  '/products/': {
+    title: 'Shop Raw Honey',
+    description:
+      'Shop raw wildflower honey, honeycomb, creamed honey, infused honey, gift sets and beeswax candles, straight from our family apiary.',
+    image: inspectingImage,
+  },
+  '/reviews/': {
+    title: 'Customer Reviews',
+    description: 'Read what our customers say about our raw honey, honeycomb and beeswax goods.',
+    image: beekeeperImage,
+  },
+  '/blog/': {
+    title: 'Blog',
+    description: 'Stories from the apiary: beekeeping seasons, honey guides, recipes and tips for helping pollinators.',
+    image: hivesImage,
+  },
+  '/gallery/': {
+    title: 'Gallery',
+    description: 'A look around our apiary: the bees, the hives, the harvest and the farm stand.',
+    image: galleryImage,
+  },
+  '/contact/': {
+    title: 'Contact',
+    description:
+      'Questions about our honey, wholesale orders or visiting the farm? Get in touch with Beehives Honeybee Apiary.',
+    image: tendingImage,
+  },
+  '/404/': {
+    title: 'Page not found',
+    description: 'This page buzzed off.',
+    image: heroImage,
+  },
+} as const;

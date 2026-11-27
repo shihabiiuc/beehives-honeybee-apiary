@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   // Change this to your production domain — used for sitemap, RSS and social cards.
-  site: 'https://example.com',
+  site: 'https://beehives-honeybee-apiary.netlify.app',
 
   integrations: [mdx(), sitemap()],
 

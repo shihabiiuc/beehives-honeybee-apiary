@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PAGES } from '../../config';
 import PageHeader from '../../components/PageHeader.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { getProducts } from '../../lib/utils';
@@ -8,10 +9,7 @@ import { getProducts } from '../../lib/utils';
 const products = await getProducts();
 ---
 
-<BaseLayout
-  title="Shop Raw Honey"
-  description="Shop raw wildflower honey, honeycomb, creamed honey, infused honey, gift sets and beeswax candles, straight from our family apiary."
->
+<BaseLayout {...PAGES['/products/']}>
   <PageHeader
     eyebrow="The honey shop"
     title="This season's harvest"

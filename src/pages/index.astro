@@ -7,7 +7,7 @@ import ReviewCard from '../components/ReviewCard.astro';
 import BlogCard from '../components/BlogCard.astro';
 import Stars from '../components/Stars.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, CONTACT } from '../config';
+import { SITE, CONTACT, PAGES } from '../config';
 import { getProducts, getPosts, getReviews, averageRating } from '../lib/utils';
 import heroImage from '../assets/images/home/hero-apiary.jpg';
 import aboutImage from '../assets/images/home/beekeeper-frame.jpg';
@@ -44,7 +44,7 @@ const schema = {
 };
 ---
 
-<BaseLayout schema={schema}>
+<BaseLayout {...PAGES['/']} schema={schema}>
   <!-- Hero -->
   <section class="hero">
     <Image
